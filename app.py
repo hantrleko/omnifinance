@@ -1,6 +1,7 @@
 import streamlit as st
 
 from core.currency import currency_selector
+from core.eflab_calendar import LAB_ENTRY, SITES, last_completed_session
 from core.navigation import (
     get_next_journey_step,
     get_page,
@@ -177,8 +178,14 @@ with st.sidebar:
 
     # ── 品牌区 ───────────────────────────────────────
     st.markdown("---")
-    st.page_link("https://financial-analysis-agent-eugenefinance02.streamlit.app/", label="Fin-Analysis Agent", icon="🤖")
+    st.page_link(LAB_ENTRY, label="EF Lab", icon="🔗")
+    for _site in SITES:
+        st.page_link(_site["url"], label=_site["name"], icon="📈")
     st.page_link("https://github.com/hantrleko?tab=repositories", label="GitHub 开源生态", icon="🐙")
+    st.caption(
+        f"行情日期看到最近已收盘交易日 {last_completed_session()}。"
+        "周末和 16:10 以前不把当天算进去。理财站点还没有公开地址。"
+    )
     st.caption(f"OmniFinance {VERSION} · Eugene Finance")
 
 # ── 模块分类与导航路由 (v2.2.0) ─────────────────────────

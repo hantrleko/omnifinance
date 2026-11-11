@@ -28,6 +28,8 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 
+from core.eflab_calendar import TRADING_DAYS
+
 
 @dataclass
 class PortfolioStats:
@@ -69,7 +71,7 @@ def optimize_portfolio(
     returns_df: pd.DataFrame,
     risk_free_rate_pct: float = 2.0,
     n_frontier_points: int = 50,
-    trading_days_per_year: int = 252,
+    trading_days_per_year: int = TRADING_DAYS,
     max_weight_per_asset: float = 1.0,
     min_weight_per_asset: float = 0.0,
     asset_weight_constraints: dict[str, tuple[float, float]] | None = None,

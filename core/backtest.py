@@ -12,6 +12,8 @@ from typing import Any, TypedDict
 import numpy as np
 import pandas as pd
 
+from core.eflab_calendar import TRADING_DAYS
+
 # ── TypedDict definitions ───────────────────────────────────
 
 class MetricsDict(TypedDict):
@@ -334,7 +336,7 @@ def compute_metrics(
     total_return = (final_equity / initial_capital - 1) * 100
 
     trading_days = len(df)
-    years = trading_days / 252
+    years = trading_days / TRADING_DAYS
     annual_return = ((final_equity / initial_capital) ** (1 / years) - 1) * 100 if years > 0 else 0.0
 
     cummax = equity.cummax()
@@ -342,19 +344,19 @@ def compute_metrics(
     max_drawdown = drawdown.min() * 100
 
     daily_returns = equity.pct_change().dropna()
-    rf_daily = (risk_free_pct / 100) / 252
+    rf_daily = (risk_free_pct / 100) / TRADING_DAYS
 
     # ── Sharpe ratio ──
     if len(daily_returns) > 1 and daily_returns.std() > 0:
         excess = daily_returns.mean() - rf_daily
-        sharpe = (excess / daily_returns.std()) * np.sqrt(252)
+        sharpe = (excess / daily_returns.std()) * np.sqrt(TRADING_DAYS)
     else:
         sharpe = 0.0
 
     # ── Sortino ratio (downside deviation only) ──
     downside = daily_returns[daily_returns < rf_daily]
     if len(downside) > 1 and downside.std() > 0:
-        sortino = ((daily_returns.mean() - rf_daily) / downside.std()) * np.sqrt(252)
+        sortino = ((daily_returns.mean() - rf_daily) / downside.std()) * np.sqrt(TRADING_DAYS)
     else:
         sortino = 0.0
 
